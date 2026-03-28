@@ -1,0 +1,166 @@
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  text-align: center;
+  overflow: hidden;
+  font-family: monospace;
+  position: relative;
+}
+
+/* 👁️ تأثير الظلام حول الشاشة */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  box-shadow: inset 0 0 150px black;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* النص */
+#text {
+  z-index: 2;
+  animation: fadeText 1s ease;
+}
+
+/* ظهور تدريجي للنص */
+@keyframes fadeText {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* glitch أقوى */
+.glitch {
+  animation: glitch 0.15s infinite;
+  color: red;
+}
+
+@keyframes glitch {
+  0% { transform: translate(2px,-2px); }
+  25% { transform: translate(-3px,2px); }
+  50% { transform: translate(3px,3px); }
+  75% { transform: translate(-2px,-3px); }
+}
+
+/* اهتزاز قوي */
+.hardShake {
+  animation: hardShake 0.3s;
+}
+
+@keyframes hardShake {
+  0% { transform: translate(15px,-15px); }
+  25% { transform: translate(-15px,10px); }
+  50% { transform: translate(10px,15px); }
+  75% { transform: translate(-10px,-15px); }
+}
+
+/* 💥 فلاش */
+.flash {
+  animation: flash 0.15s;
+}
+
+@keyframes flash {
+  0% { background: white; }
+  100% { background: black; }
+}
+
+/* 🖼️ صورة Full Screen */
+#scare {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(0.6);
+  filter: blur(5px) brightness(0.5);
+  z-index: 999;
+}
+
+/* الصورة */
+#scare img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 💥 انيميشن جامب سكار سينمائي */
+.show {
+  animation: cinematicJump 0.35s forwards;
+}
+
+@keyframes cinematicJump {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+    filter: blur(10px) brightness(0);
+  }
+
+  40% {
+    transform: scale(1.3);
+    opacity: 1;
+    filter: blur(0) brightness(2);
+  }
+
+  70% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+/* اختيار */
+#choiceBox {
+  position: absolute;
+  bottom: 15%;
+  display: none;
+  z-index: 5;
+}
+
+/* الأزرار */
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  background: darkred;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+/* hover مرعب */
+button:hover {
+  background: red;
+  transform: scale(1.1);
+}
+
+/* 💀 رسالة الطرد */
+#kickMessage {
+  position: absolute;
+  color: red;
+  font-size: 60px;
+  display: none;
+  animation: flicker 0.2s infinite;
+}
+
+/* وميض */
+@keyframes flicker {
+  0% { opacity: 1; }
+  50% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
